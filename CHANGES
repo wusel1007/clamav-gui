@@ -1,3 +1,7 @@
+* Wed Dec 23 2026 - Version 1.5.2
+- Reoccurring problem with the routine for parsing the available options for the clamd.conf file thas was earlier seen with Manjero Linux.
+- Changed the parser to handle different pre-spacing in the man pages more generaly.
+
 * Tue Nov 17 2026 – Version 1.5.1
 – Fixed an issue with determining the database directory in the first-run dialog box. Previously installed signatures were not detected correctly.
 

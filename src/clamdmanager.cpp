@@ -968,14 +968,14 @@ void clamdManager::getClamdConfElements()
 
         QStringList lines = content.split("\n");
 
-// Fix for manpage output on Manjero Linux
+// Fix for manpage output on different distros (eg. Manjero Linux, Ubuntu etc.)
 //--------------------------------------------------------
         content = "";
         QString leadingSpaces = "";
-        int count = 0;
-        while (lines[1].mid(count,1) == " ")
+        int leadingSpacesCount = 0;
+        while (lines[1].mid(leadingSpacesCount,1) == " ")
         {
-            count ++;
+            leadingSpacesCount ++;
             leadingSpaces = leadingSpaces + " ";
         }
 //--------------------------------------------------------
@@ -986,17 +986,9 @@ void clamdManager::getClamdConfElements()
         {
             if (line != "")
             {
-                // Fix for manpage output on Manjero Linux
-                //--------------------------------------------------------
-                if (line.indexOf(leadingSpaces) == 0)
+                if (line.mid(0,leadingSpacesCount) != leadingSpaces)
                 {
-                    line = line.trimmed();
-                    line = "              " + line;
-                }
-                //--------------------------------------------------------
-
-                if (line.mid(0,14) != "              ")
-                {
+                    // a new parameter line was found.
                     skip = false;
                     line = line.trimmed();
                     poscounter = 0;
